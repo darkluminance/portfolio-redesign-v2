@@ -42,7 +42,7 @@ export const projects: Project[] = [
     year: 2025,
     description: "A management tool that allows users to track their higher studies application journey, with a middleware to prevent unauthorized API access, and a mail notification service to notify users of important events via mail. It is deployed in an AWS EC2 instance hosted using Docker.",
     githubURL: "https://github.com/darkluminance/higher-studies-application-tracker",
-    demoURL: "",
+    demoURL: "http://138.2.100.236:3000/",
     stacks: ["Solid.JS", "Go", "PostgreSQL", "Docker", "AWS"],
     image: {
       version: 1794304176,
