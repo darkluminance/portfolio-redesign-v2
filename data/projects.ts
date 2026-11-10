@@ -45,8 +45,8 @@ export const projects: Project[] = [
     demoURL: "",
     stacks: ["Solid.JS", "Go", "PostgreSQL", "Docker", "AWS"],
     image: {
-      version: 1737386347,
-      public_id: "projects/trackgrad",
+      version: 1794304176,
+      public_id: "projects/trackgrad_wkebsu",
       format: "png",
       width: 1080,
       height: 1080
