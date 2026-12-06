@@ -51,6 +51,23 @@ export const projects: Project[] = [
       width: 1080,
       height: 1080
     }
-  }
+  },
+  {
+    name: "Little Order",
+    slug: "little-order",
+    category: "Web Development",
+    year: 2026,
+    description: "An interactive 3D village that visualizes bubble, selection, and insertion sort. Two robots rearrange buildings by height as you play or step through each algorithm.",
+    githubURL: "https://github.com/darkluminance/sorting-visualizer-3d",
+    demoURL: "https://littleorder.vercel.app/",
+    stacks: ["React", "TypeScript", "Three.js", "React Three Fiber"],
+    image: {
+      version: 1796532175,
+      public_id: "projects/little-order_bh3d9e",
+      format: "png",
+      width: 1080,
+      height: 1080
+    }
+  },
 ];
 
