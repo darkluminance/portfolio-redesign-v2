@@ -3,7 +3,7 @@ export const profile = {
   role: "Software Engineer",
   location: "Dhaka, Bangladesh",
   // Contact used on the résumé header
-  email: "ryeofficial13@gmail.com",
+  email: "raiyan.abrar1308@gmail.com",
   // Personal mail used for the home social row
   socialEmail: "raiyan.abrar1308@gmail.com",
   githubUrl: "https://github.com/darkluminance",
@@ -13,5 +13,5 @@ export const profile = {
   websiteLabel: "raiyanabrar.netlify.app",
   githubLabel: "github.com/darkluminance",
   summary:
-    "Senior Software Engineer building scalable data pipelines, RAG systems and multi-platform 3D AR/VR products — skilled across full-stack web, backend microservices and ML/AI tooling.",
+    "Senior Software Engineer building data pipelines, interactive voice agents, RAG systems and multi-platform 3D AR/VR products — skilled across full-stack web, backend microservices and ML/AI tooling.",
 } as const;

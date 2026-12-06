@@ -3,7 +3,6 @@ export const favoriteGames = [
   "Ghost of Tsushima",
   "Pokemon: Legends Arceus",
   "Super Hexagon",
-  "Spiderman Remastered",
   "Legends of Zelda: Tears of the Kingdom",
   "NieR: Automata",
   "FIFA 14",
@@ -12,8 +11,8 @@ export const favoriteGames = [
 ];
 
 export const currentlyPlaying = [
+  "Phantom Blade: Zero",
   "Hytale",
-  "Red Dead Redemption 2",
   "Cities: Skylines 2",
   "Minecraft",
 ];
@@ -44,14 +43,16 @@ export const alsoPlayed = [
   "Pokemon FireRed",
   "Pokemon Crystal",
   "Pokemon Yellow",
+  "Forza Horizon 6",
   "Forza Horizon 4",
-  "FIFA 22",
-  "FIFA 18",
   "Call of Duty: Black Ops",
 ];
 
 export const wishToPlay = [
   "Ghost of Yotei",
+  "Red Dead Redemption 2",
+  "Onimusha Way of Sword",
+  "The Last of Us",
   "Black Myth: Wukong",
   "Skyrim",
   "Elden Ring",

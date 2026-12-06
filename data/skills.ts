@@ -51,7 +51,8 @@ export const skills: SkillCategory[] = [
       "LangChain",
       "RAG (Retrieval-Augmented Generation)",
       "Vector Embeddings",
-      "Open Source Embedding Models"
+      "Open Source Embedding Models",
+      "Voice Agents"
     ]
   },
   {
@@ -84,7 +85,8 @@ export const skills: SkillCategory[] = [
       "Confluence",
       "Slack",
       "Notion",
-      "n8n"
+      "n8n",
+      "Playwright"
     ]
   },
   {
