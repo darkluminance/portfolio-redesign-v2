@@ -71,7 +71,7 @@ export function Intro() {
             Hello, I&apos;m Raiyan<span className="text-brand">.</span>
           </h1>
           <p className="mb-[26px] text-[18px] leading-[2]">
-            I&apos;m a 25 year old developer currently working at{" "}
+            I&apos;m a 26 year old developer currently working at{" "}
             <Link
               href="https://www.enosisbd.com/"
               target="_blank"
@@ -81,12 +81,13 @@ export function Intro() {
               Enosis Solutions
             </Link>
             . I have coded{" "}
-            <span className="font-semibold">scaleable web applications</span>,{" "}
+            <span className="font-semibold">scaleable web applications</span>, developed{" "}
+            <span className="font-semibold">AI agents</span>,{" "}
             <span className="font-semibold">designed</span> products, built{" "}
             <span className="font-semibold">APIs</span>,{" "}
             <span className="font-semibold">led</span> cross-functional{" "}
             <span className="font-semibold">teams</span> and made various types
-            of <span className="font-semibold">games</span>.
+            of <span className="font-semibold">games</span> as a hobby.
           </p>
           <p className="text-[18px] leading-[2]">
             I love to{" "}
