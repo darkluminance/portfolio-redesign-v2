@@ -1,0 +1,63 @@
+{
+  "personalInfo": {
+    "name": "Your Name",
+    "email": "you@example.com",
+    "phone": "+1 202-555-0100",
+    "location": "City, Country",
+    "github": "https://github.com/your-username",
+    "linkedin": "https://www.linkedin.com/in/your-username",
+    "portfolio": "https://example.com"
+  },
+  "includeSummary": true,
+  "summary": "Summarize your experience, strengths, and professional focus.",
+  "experiences": [
+    {
+      "id": "experience-1",
+      "company": "Company Name",
+      "title": "Job Title",
+      "location": "City, Country",
+      "startDate": "June 2024",
+      "endDate": "Present",
+      "bulletPoints": ["Describe an accomplishment and its impact."]
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-group-1",
+      "category": "Programming Languages",
+      "skills": ["TypeScript", "Python"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-1",
+      "name": "Project Name",
+      "link": "https://example.com/project",
+      "technologies": "React, TypeScript",
+      "bulletPoints": ["Describe what you built and the problem it solves."]
+    }
+  ],
+  "education": [
+    {
+      "id": "education-1",
+      "school": "University Name",
+      "location": "City, Country",
+      "degree": "Bachelor of Science in Computer Science",
+      "startDate": "September 2020",
+      "endDate": "May 2024",
+      "achievements": ["List a relevant achievement, honor, or activity."]
+    }
+  ],
+  "customSections": [
+    {
+      "id": "custom-section-1",
+      "title": "Certifications",
+      "items": [
+        {
+          "id": "custom-item-1",
+          "content": "Certification Name, Issuing Organization, 2024"
+        }
+      ]
+    }
+  ]
+}

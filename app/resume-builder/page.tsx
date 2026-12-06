@@ -68,8 +68,15 @@ export default function ResumeBuilderPage() {
                 <Home className="h-4 w-4" /> <span className="text-sm">Go back Home</span>
             </Link>
             <div className="flex flex-col gap-4 border-b border-border bg-background py-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col items-start gap-1">
                     <h1 className="text-xl font-semibold">Resume Builder</h1>
+                    <a
+                        href="/resume-template.json"
+                        download
+                        className="text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+                    >
+                        Download JSON template
+                    </a>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                     <JsonManager
