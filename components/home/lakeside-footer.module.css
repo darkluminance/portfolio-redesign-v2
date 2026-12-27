@@ -1,0 +1,132 @@
+.footer {
+  --sky: #f4ece2;
+  --rule: #211e172b;
+  --heading: #695e51;
+  --accent: #926452;
+  --credits: #514c44;
+  padding-top: clamp(42px, 3.4vw, 80px);
+  font-size: clamp(15px, 1.17vw, 18px);
+  background: linear-gradient(var(--paper), var(--sky) 39%);
+  color: #373431;
+}
+
+:global(.dark) .footer {
+  --sky: #1f2121;
+  --rule: #ddd3bd3b;
+  --heading: #c4bbb0;
+  --accent: #c4947d;
+  --credits: #c5beb2;
+  color: #ece6dc;
+}
+
+.inset {
+  width: min(84%, 1200px);
+  margin-inline: auto;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  column-gap: clamp(65px, 8.6vw, 164px);
+  padding-bottom: clamp(27px, 2.45vw, 58px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.footer h2 {
+  font: 400 clamp(60px, 6.1vw, 102px)/0.99 var(--font-libre-caslon), serif;
+  letter-spacing: -0.037em;
+}
+
+.footer nav {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.48em;
+}
+
+.footer h3 {
+  margin: 0.65em 0 0.85em;
+  font: 400 11px var(--font-space-mono), monospace;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--heading);
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+
+.footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.footer svg {
+  color: var(--accent);
+}
+
+.address {
+  margin-top: 1.25em;
+  padding-bottom: 0.17em;
+  border-bottom: 1px solid;
+  font-size: clamp(17px, 1.48vw, 24px);
+  letter-spacing: -0.02em;
+}
+
+.address svg {
+  width: 1.15em;
+  height: 1.15em;
+  stroke-width: 1.6;
+}
+
+.footer .address:hover {
+  text-decoration: none;
+  border-bottom-color: transparent;
+}
+
+.credits {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.25em;
+  color: var(--credits);
+  font-size: 13px;
+}
+
+.credits span {
+  font: 12px var(--font-space-mono), monospace;
+}
+
+/* Crop the 3:1 print around the dock on small screens. */
+.scene {
+  width: 100%;
+  height: auto;
+  min-height: min(45vw, 273px);
+  object-fit: cover;
+  object-position: 65% bottom;
+  mask-image: linear-gradient(transparent, black 10%);
+}
+
+@media (max-width: 1000px) {
+  .inset { width: 88%; }
+  .columns { column-gap: 6vw; }
+}
+
+@media (max-width: 720px) {
+  .inset { width: calc(100% - 44px); }
+  .footer h2 { font-size: clamp(42px, 12vw, 64px); }
+  .address { font-size: clamp(15px, 4.3vw, 20px); }
+  .columns { grid-template-columns: 1fr 1fr; row-gap: 28px; padding-bottom: 26px; }
+  .columns > div { grid-column: 1 / -1; }
+  .footer h3 { margin-bottom: 0.35em; }
+  .footer nav a { min-height: 28px; }
+  .credits, .credits span { font-size: 11px; }
+  .credits a { min-height: 32px; }
+}

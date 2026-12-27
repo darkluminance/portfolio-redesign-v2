@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { LakesideFooter } from "@/components/home/lakeside-footer";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -44,20 +45,19 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   }
 
   const { maxWidth, pad, footerHref, footerLabel } = getShellConfig(pathname);
+  const isHome = pathname === "/";
 
   return (
-    <div
-      className="mx-auto px-[22px] md:px-[var(--page-pad)]"
-      style={
-        {
-          maxWidth,
-          "--page-pad": pad,
-        } as CSSProperties
-      }
-    >
-      <SiteNav />
-      <main>{children}</main>
-      <SiteFooter rightHref={footerHref} rightLabel={footerLabel} />
-    </div>
+    <>
+      <div
+        className="mx-auto px-[22px] md:px-[var(--page-pad)]"
+        style={{ maxWidth, "--page-pad": pad } as CSSProperties}
+      >
+        <SiteNav />
+        <main>{children}</main>
+        {!isHome && <SiteFooter rightHref={footerHref} rightLabel={footerLabel} />}
+      </div>
+      {isHome && <LakesideFooter />}
+    </>
   );
 }
