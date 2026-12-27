@@ -1,0 +1,54 @@
+.drawing {
+  /* The home column is 1040px wide including 88px of padding per side. */
+  --margin: max(88px, 50% - 432px);
+  --brew: #895537;
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  top: 13svh;
+  left: calc(var(--margin) / 2);
+  /* Center the cone at x=205 in the 300-unit SVG, leaving room for the handle. */
+  transform: translateX(calc(-100% * 205 / 300));
+  width: min(210px, 35svh, var(--margin) * .72);
+  height: 74svh;
+  color: var(--brand);
+}
+
+:global(.dark) .drawing { --brew: #deb183; }
+.liquid { color: var(--brew); }
+.fine { stroke-width: 1.5; }
+
+/* Offset the two strokes by half a cycle so steam rises continuously. */
+.steaming path {
+  stroke-dasharray: 54 100;
+  animation: rise 2.6s linear infinite;
+}
+
+.steaming path + path {
+  animation-delay: -1.3s;
+}
+
+@keyframes rise {
+  0% { stroke-dashoffset: 54; opacity: 0; }
+  18%, 50% { opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+@media (max-width: 1180px) {
+  .drawing { stroke-width: 3.6; }
+  .fine { stroke-width: 2.4; }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .drawing {
+    --margin: 54px;
+    stroke-width: 5;
+  }
+  .fine { stroke-width: 3.5; }
+  .drawing [id="stream"] { stroke-width: 6; }
+  .drawing ~ section { margin-left: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawing { display: none; }
+}

@@ -1,6 +1,5 @@
 .footer {
   --sky: #f4ece2;
-  --rule: #211e172b;
   --heading: #695e51;
   --accent: #926452;
   --credits: #514c44;
@@ -12,7 +11,6 @@
 
 :global(.dark) .footer {
   --sky: #1f2121;
-  --rule: #ddd3bd3b;
   --heading: #c4bbb0;
   --accent: #c4947d;
   --credits: #c5beb2;
@@ -29,7 +27,6 @@
   grid-template-columns: 1fr auto auto;
   column-gap: clamp(65px, 8.6vw, 164px);
   padding-bottom: clamp(27px, 2.45vw, 58px);
-  border-bottom: 1px solid var(--rule);
 }
 
 .footer h2 {
@@ -92,6 +89,9 @@
 }
 
 .credits {
+  /* Leave room for the fixed theme switch at the bottom of the page. */
+  max-width: calc(100% - 192px);
+  min-height: 104px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -129,4 +129,8 @@
   .footer nav a { min-height: 28px; }
   .credits, .credits span { font-size: 11px; }
   .credits a { min-height: 32px; }
+}
+
+@media (max-width: 460px) {
+  .credits { flex-direction: column; justify-content: center; gap: 4px; }
 }

@@ -7,7 +7,7 @@ import night from "./lakeside-night.webp";
 import styles from "./lakeside-footer.module.css";
 
 const sceneAlt =
-  "A photographer and a black cat sitting together on a dock facing a mountain lake.";
+  "A photographer and a black cat face a mountain lake with a camera and a steaming mug of coffee beside them on the dock.";
 
 const socialLinks = [
   { name: "GitHub", href: profile.githubUrl },
@@ -18,7 +18,7 @@ const socialLinks = [
 export function LakesideFooter() {
   return (
     <footer id="footer" className={styles.footer}>
-      <div className={styles.inset}>
+      <div id="footer-links" className={styles.inset}>
         <div className={styles.columns}>
           <div>
             <h2>Until Next time.</h2>
@@ -41,13 +41,13 @@ export function LakesideFooter() {
             ))}
           </nav>
         </div>
-        <div className={styles.credits}>
-          <span>© {new Date().getFullYear()} {profile.name}</span>
-          <a href="#top">Back to top <ArrowUp size={15} aria-hidden /></a>
-        </div>
       </div>
       <Image src={day} alt={sceneAlt} className={`${styles.scene} dark:hidden`} unoptimized />
       <Image src={night} alt={sceneAlt} className={`${styles.scene} hidden dark:block`} unoptimized />
+      <div className={`${styles.inset} ${styles.credits}`}>
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <a href="#top">Back to top <ArrowUp size={15} aria-hidden /></a>
+      </div>
     </footer>
   );
 }
