@@ -38,7 +38,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="[scrollbar-gutter:stable]" suppressHydrationWarning>
+    <html
+      lang="en"
+      className="[scrollbar-gutter:stable] motion-safe:scroll-smooth"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${libreCaslon.variable} ${spaceMono.variable} antialiased`}
       >

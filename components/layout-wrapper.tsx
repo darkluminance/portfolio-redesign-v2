@@ -1,6 +1,8 @@
 "use client";
 
+import Lenis from "lenis";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -12,6 +14,30 @@ export function LayoutWrapper({
   buildYear: number;
 }) {
   const pathname = usePathname();
+
+  useEffect(() => {
+    if (pathname.startsWith("/resume-builder")) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    let wheel: Lenis | undefined;
+    function syncMotion() {
+      wheel?.destroy();
+      wheel = motion.matches ? new Lenis({ autoRaf: true, lerp: 0.15 }) : undefined;
+    }
+
+    // Let native links, keyboard navigation and scrollbar drags interrupt inertia.
+    const interrupt = () => wheel?.reset();
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
+    window.addEventListener("pointerdown", interrupt);
+    window.addEventListener("keydown", interrupt);
+    return () => {
+      motion.removeEventListener("change", syncMotion);
+      window.removeEventListener("pointerdown", interrupt);
+      window.removeEventListener("keydown", interrupt);
+      wheel?.destroy();
+    };
+  }, [pathname]);
 
   // The resume-builder tool keeps its own full-width, chrome-less layout.
   if (pathname.startsWith("/resume-builder")) {
