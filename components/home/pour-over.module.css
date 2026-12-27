@@ -19,13 +19,15 @@
 .fine { stroke-width: 1.5; }
 
 /* Offset the two strokes by half a cycle so steam rises continuously. */
-.steaming path {
-  stroke-dasharray: 54 100;
-  animation: rise 2.6s linear infinite;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .steaming path {
+    stroke-dasharray: 54 100;
+    animation: rise 2.6s linear infinite;
+  }
 
-.steaming path + path {
-  animation-delay: -1.3s;
+  .steaming path + path {
+    animation-delay: -1.3s;
+  }
 }
 
 @keyframes rise {

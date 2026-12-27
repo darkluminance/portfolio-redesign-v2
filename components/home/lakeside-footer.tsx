@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import day from "./lakeside-day.webp";
 import night from "./lakeside-night.webp";
@@ -17,7 +17,7 @@ const socialLinks = [
 
 export function LakesideFooter() {
   return (
-    <footer id="footer" className={styles.footer}>
+    <>
       <div id="footer-links" className={styles.inset}>
         <div className={styles.columns}>
           <div>
@@ -44,10 +44,6 @@ export function LakesideFooter() {
       </div>
       <Image src={day} alt={sceneAlt} className={`${styles.scene} dark:hidden`} unoptimized />
       <Image src={night} alt={sceneAlt} className={`${styles.scene} hidden dark:block`} unoptimized />
-      <div className={`${styles.inset} ${styles.credits}`}>
-        <span>© {new Date().getFullYear()} {profile.name}</span>
-        <a href="#top">Back to top <ArrowUp size={15} aria-hidden /></a>
-      </div>
-    </footer>
+    </>
   );
 }

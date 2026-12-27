@@ -2,8 +2,10 @@ import {
   CLOUDINARY_GALLERY_LIST_URL,
   buildCloudinaryImageUrl,
 } from "@/lib/cloudinary";
-import {MasonryGallery} from "@/components/masonry-gallery";
-import {getMasonryColumns} from "@/lib/utils";
+import { CollectionLink } from "@/components/collection-link";
+import { MasonryGallery } from "@/components/masonry-gallery";
+import { profile } from "@/data/profile";
+import { getMasonryColumns } from "@/lib/utils";
 
 interface CloudinaryResource {
   public_id: string;
@@ -91,6 +93,7 @@ export default async function GalleryPage() {
           withCaptions
         />
       </div>
+      <CollectionLink href={profile.instagramUrl}>More on Instagram</CollectionLink>
     </>
   );
 }

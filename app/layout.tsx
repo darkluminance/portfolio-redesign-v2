@@ -38,12 +38,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="[scrollbar-gutter:stable]" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${libreCaslon.variable} ${spaceMono.variable} antialiased`}
       >
         <ThemeProvider>
-          <LayoutWrapper>{children}</LayoutWrapper>
+          <LayoutWrapper buildYear={new Date().getFullYear()}>{children}</LayoutWrapper>
           <ThemeToggle />
         </ThemeProvider>
       </body>

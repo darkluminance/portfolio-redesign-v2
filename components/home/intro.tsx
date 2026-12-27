@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Mrs_Saint_Delafield } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,8 @@ import {
   LinkedInIcon,
   MailIcon,
 } from "./icons";
+
+const handwriting = Mrs_Saint_Delafield({ weight: "400", subsets: ["latin"] });
 
 export function Intro() {
   const [active, setActive] = useState<HoverIconName | null>(null);
@@ -71,7 +74,7 @@ export function Intro() {
             Hello, I&apos;m Raiyan<span className="text-brand">.</span>
           </h1>
           <p className="mb-[26px] text-[18px] leading-[2]">
-            I&apos;m a 26 year old developer currently working at{" "}
+            I am an engineer with around 4 years of experience, currently working at{" "}
             <Link
               href="https://www.enosisbd.com/"
               target="_blank"
@@ -81,7 +84,7 @@ export function Intro() {
               Enosis Solutions
             </Link>
             . I have coded{" "}
-            <span className="font-semibold">scaleable web applications</span>, developed{" "}
+            <span className="font-semibold">scalable web applications</span>, developed{" "}
             <span className="font-semibold">AI agents</span>,{" "}
             <span className="font-semibold">designed</span> products, built{" "}
             <span className="font-semibold">APIs</span>,{" "}
@@ -127,11 +130,12 @@ export function Intro() {
             .
           </p>
           <span
-            className="mt-[30px] inline-flex cursor-default items-center gap-[9px] font-serif text-[20px] italic text-brand"
+            className={`${handwriting.className} mt-[30px] inline-flex cursor-default items-center gap-2 text-2xl leading-tight text-brand`}
             {...hover("coffee")}
           >
-            — A Coffee Lover
-            <CoffeeGlyph className="h-[19px] w-[19px]" />
+            <span aria-hidden className="font-sans text-lg">—</span>
+            A Coffee Lover
+              <CoffeeGlyph className="size-6 -translate-y-[7px]" />
           </span>
         </div>
 
@@ -144,18 +148,18 @@ export function Intro() {
             priority
             className="h-28 w-28 rounded-full object-cover grayscale contrast-[1.02] md:h-40 md:w-40"
           />
-          <div className="mt-6 flex justify-start gap-[18px] md:justify-center">
+          <div className="mt-5 flex justify-start md:justify-center">
             <SocialLink href={profile.linkedinUrl} label="LinkedIn">
-              <LinkedInIcon className="h-[18px] w-[18px]" />
+              <LinkedInIcon />
             </SocialLink>
             <SocialLink href={profile.githubUrl} label="GitHub">
-              <GitHubIcon className="h-[18px] w-[18px]" />
+              <GitHubIcon />
             </SocialLink>
             <SocialLink href={`mailto:${profile.socialEmail}`} label="Email">
-              <MailIcon className="h-[18px] w-[18px]" />
+              <MailIcon />
             </SocialLink>
             <SocialLink href={profile.instagramUrl} label="Instagram">
-              <InstagramIcon className="h-[18px] w-[18px]" />
+              <InstagramIcon />
             </SocialLink>
           </div>
         </div>
@@ -179,7 +183,7 @@ function SocialLink({
       href={href}
       aria-label={label}
       {...(!isMail && { target: "_blank", rel: "noopener noreferrer" })}
-      className="grid place-items-center text-label transition-all hover:-translate-y-0.5 hover:text-ink"
+      className="grid size-10 place-items-center text-label transition-all hover:-translate-y-0.5 hover:text-ink [&>svg]:size-6"
     >
       {children}
     </Link>

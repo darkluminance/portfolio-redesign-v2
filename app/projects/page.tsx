@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { projects } from "@/data/projects";
+import { profile } from "@/data/profile";
+import { CollectionLink } from "@/components/collection-link";
 import { getCloudinaryUrl } from "@/lib/project-types";
 
 export const metadata: Metadata = {
@@ -97,6 +99,7 @@ export default function ProjectsPage() {
           </section>
         );
       })}
+      <CollectionLink href={profile.githubUrl}>More on GitHub</CollectionLink>
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { JSX } from "react";
+import styles from "./pour-over.module.css";
 
 export type HoverIconName =
   | "camera"
@@ -59,14 +60,21 @@ export const hoverIconPaths: Record<HoverIconName, JSX.Element> = {
 export function CoffeeGlyph({ className }: { className?: string }) {
   return (
     <svg
+      aria-hidden
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth={1.25}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       className={className}
     >
-      <path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z" />
-      <path d="M17 9h2.5a2.5 2.5 0 0 1 0 5H17" />
+      <path d="M2.5 10h15v6.5a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6z" />
+      <path d="M17.5 12h2a3 3 0 0 1 0 6h-2" />
+      <g className={styles.steaming} strokeWidth={1}>
+        <path pathLength="100" d="M7.5 7.5C10 5 5 4 7.5 1" />
+        <path pathLength="100" d="M12.5 7.5C15 5.5 10 4.5 12.5 2" />
+      </g>
     </svg>
   );
 }

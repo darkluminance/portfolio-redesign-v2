@@ -1,27 +1,35 @@
-import Link from "next/link";
+"use client";
 
-interface SiteFooterProps {
-  /** Optional right-side link (e.g. GitHub / Instagram). Defaults to a static label. */
-  rightHref?: string;
-  rightLabel?: string;
+import { useSyncExternalStore } from "react";
+import { ArrowUp } from "lucide-react";
+import { profile } from "@/data/profile";
+import { LakesideFooter } from "./home/lakeside-footer";
+import styles from "./home/lakeside-footer.module.css";
+
+function currentYear() {
+  return new Date().getFullYear();
 }
 
-export function SiteFooter({ rightHref, rightLabel }: SiteFooterProps) {
+// A static build can outlive its copyright year, as can an open tab.
+function subscribeToYear(refresh: () => void) {
+  const timer = window.setInterval(refresh, 60_000);
+  window.addEventListener("focus", refresh);
+  return () => {
+    window.clearInterval(timer);
+    window.removeEventListener("focus", refresh);
+  };
+}
+
+export function SiteFooter({ home, buildYear }: { home: boolean; buildYear: number }) {
+  const year = useSyncExternalStore(subscribeToYear, currentYear, () => buildYear);
+
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-10">
-      <span className="klabel">© 2026 Raiyan Abrar</span>
-      {rightHref ? (
-        <Link
-          href={rightHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="klabel transition-colors hover:text-brand"
-        >
-          {rightLabel ?? "More ↗"}
-        </Link>
-      ) : (
-        <span className="klabel">Designed &amp; built in Dhaka</span>
-      )}
+    <footer id="footer" className={`${styles.footer} ${home ? styles.lakeside : styles.compact}`}>
+      {home && <LakesideFooter />}
+      <div className={styles.credits}>
+        <span>© {year} {profile.name}</span>
+        <a href="#top">Back to top <ArrowUp size={15} aria-hidden /></a>
+      </div>
     </footer>
   );
 }
