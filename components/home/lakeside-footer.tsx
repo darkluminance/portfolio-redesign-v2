@@ -15,7 +15,7 @@ const socialLinks = [
   { name: "Instagram", href: profile.instagramUrl },
 ];
 
-export function LakesideFooter() {
+export function LakesideFooter({ children }: { children: React.ReactNode }) {
   return (
     <>
       <div id="footer-links" className={styles.inset}>
@@ -42,6 +42,7 @@ export function LakesideFooter() {
           </nav>
         </div>
       </div>
+      <div className={styles.inset}>{children}</div>
       <Image src={day} alt={sceneAlt} className={`${styles.scene} dark:hidden`} unoptimized />
       <Image src={night} alt={sceneAlt} className={`${styles.scene} hidden dark:block`} unoptimized />
     </>

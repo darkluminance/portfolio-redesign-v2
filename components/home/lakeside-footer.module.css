@@ -12,10 +12,6 @@
   background: linear-gradient(var(--paper), var(--sky) 39%);
 }
 
-.compact .credits {
-  border-top: 1px solid var(--line);
-}
-
 :global(.dark) .footer {
   --sky: #1f2121;
   --heading: #c4bbb0;
@@ -96,6 +92,7 @@
 }
 
 .credits {
+  border-top: 1px solid var(--line);
   width: min(864px, 100% - 176px);
   margin-inline: auto;
   min-height: 104px;
@@ -127,7 +124,7 @@
 }
 
 @media (max-width: 767px) {
-  .credits {
+  .compact .credits {
     width: calc(100% - 44px);
     /* Leave room for the fixed theme switch while the links share a row. */
     padding-inline: 66px;
@@ -147,5 +144,11 @@
 }
 
 @media (max-width: 460px) {
-  .credits { flex-direction: column; justify-content: center; gap: 4px; padding-inline: 0; }
+  .compact .credits { flex-direction: column; justify-content: center; gap: 4px; padding-inline: 0; }
+}
+
+.lakeside .credits {
+  width: 100%;
+  min-height: 66px;
+  padding: 0;
 }
