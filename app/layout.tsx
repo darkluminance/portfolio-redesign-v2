@@ -1,29 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Libre_Caslon_Display, Space_Mono } from "next/font/google";
+import { Libre_Caslon_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LayoutWrapper } from "@/components/layout-wrapper";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const avantGarde = localFont({
+  variable: "--font-avant-garde",
+  src: [
+    { path: "./fonts/AVGARDN_2.woff", weight: "400", style: "normal" },
+    { path: "./fonts/AVGARDD_2.woff", weight: "600", style: "normal" },
+    { path: "./fonts/AVGARDDO_2.woff", weight: "600", style: "italic" },
+  ],
 });
 
 const libreCaslon = Libre_Caslon_Display({
   variable: "--font-libre-caslon",
   weight: "400",
-  subsets: ["latin"],
-});
-
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  weight: ["400", "700"],
   subsets: ["latin"],
 });
 
@@ -45,7 +39,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${libreCaslon.variable} ${spaceMono.variable} antialiased`}
+        className={`${avantGarde.variable} ${libreCaslon.variable} antialiased`}
       >
         <ThemeProvider>
           <LayoutWrapper buildYear={new Date().getFullYear()}>{children}</LayoutWrapper>

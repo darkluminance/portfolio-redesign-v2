@@ -38,9 +38,10 @@ export function SiteNav() {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={isActive ? "page" : undefined}
               className={cn(
                 "text-[11px] transition-colors hover:text-brand md:text-[12.5px]",
-                isActive ? "text-brand" : "text-ink/85"
+                isActive ? "text-brand underline underline-offset-4" : "text-ink/85"
               )}
             >
               {link.label}

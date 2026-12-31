@@ -27,7 +27,6 @@ export function ResumePreview({ data }: ResumePreviewProps) {
             id="resume-preview"
             className="resume-preview p-8 text-[10pt] leading-snug font-serif flex flex-col gap-2"
             style={{
-                fontFamily: "'Computer Modern Serif', 'Latin Modern Roman', 'CMU Serif', serif",
                 backgroundColor: "#ffffff",
                 color: "#000000",
                 letterSpacing: "0px"

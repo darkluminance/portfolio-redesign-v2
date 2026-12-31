@@ -46,7 +46,7 @@
 
 .footer h3 {
   margin: 0.65em 0 0.85em;
-  font: 400 11px var(--font-space-mono), monospace;
+  font: 400 11px var(--font-avant-garde), sans-serif;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--heading);
@@ -105,7 +105,7 @@
 }
 
 .credits span {
-  font: 12px var(--font-space-mono), monospace;
+  font: 12px var(--font-avant-garde), sans-serif;
 }
 
 /* Crop the 3:1 print around the dock on small screens. */

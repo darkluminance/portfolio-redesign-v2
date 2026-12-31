@@ -70,7 +70,7 @@ export function Intro() {
           <div className="klabel mb-[26px]">
             Software Engineer — Dhaka, Bangladesh
           </div>
-          <h1 className="mb-9 font-serif text-[38px] leading-[1.02] md:text-[56px]">
+          <h1 className="mb-9 font-sans text-[38px] leading-[1.02] md:text-[56px]">
             Hello, I&apos;m Raiyan<span className="text-brand">.</span>
           </h1>
           <p className="mb-[26px] text-[18px] leading-[2]">
@@ -135,7 +135,7 @@ export function Intro() {
           >
             <span aria-hidden className="font-sans text-lg">—</span>
             A Coffee Lover
-              <CoffeeGlyph className="size-6 -translate-y-[7px]" />
+            <CoffeeGlyph className="size-6 -translate-y-[7px]" />
           </span>
         </div>
 
